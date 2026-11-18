@@ -214,3 +214,10 @@ obj/
 
 # secrets in env
 .secrets
+
+# local credentials and auto-generated tool state
+.config/digitalist/
+.config/gcloud/
+.config/fish/conf.d/uv.env.fish
+.config/uv/
+.config/cagent/
