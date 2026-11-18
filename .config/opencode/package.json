@@ -1,0 +1,7 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@opencode-ai/plugin": "1.18.29",
+    "opencode-plugin-langfuse": "^0.1.8"
+  }
+}

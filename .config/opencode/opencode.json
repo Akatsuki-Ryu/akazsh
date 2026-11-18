@@ -1,49 +1,112 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "provider": {
-    "ollama": {
+    "litellm": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Ollama (local)",
+      "name": "litellm",
       "options": {
-        "baseURL": "http://kvmwin:11434/v1"
+        "baseURL": "https://ai.tail22dc1.ts.net:4000/v1",
+        "apiKey": "{env:LITELLM_API_KEY}"
       },
       "models": {
-        "qwen3-coder:30b": {
-          "name": "qwen3-coder:30b"
+        "fast": {
+          "name": "Strata gyro-s (fast)",
+          "tool_call": true,
+          "limit": {
+            "context": 256000,
+            "output": 32768
+          },
+          "reasoning": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "glm-4.7-flash:latest": {
-          "name": "glm-4.7-flash:latest"
+        "gyro-fast": {
+          "name": "Strata gyro-s (gyro-fast)",
+          "tool_call": true,
+          "limit": {
+            "context": 256000,
+            "output": 32768
+          },
+          "reasoning": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "ministral-3:14b": {
-          "name": "ministral-3:14b"
-        }
-      }
-    },
-    "aihub": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "aihub",
-      "options": {
-        "baseURL": "https://gpt.digitalist.tools/openai",
-        "apiKey": "{env:AIHUB_API_KEY}"
-      },
-      "models": {
-        "anthropic.claude-sonnet-4-5-20250929": {
-          "name": "anthropic.claude-sonnet-4-5-20250929"
+        "creative": {
+          "name": "Strata gyro-s (creative)",
+          "tool_call": true,
+          "limit": {
+            "context": 256000,
+            "output": 32768
+          },
+          "reasoning": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "xAI.grok-code-fast-1": {
-          "name": "xAI.grok-code-fast-1"
+        "chat-resilient-standby": {
+          "name": "Strata gyro-s (standby)",
+          "tool_call": true,
+          "limit": {
+            "context": 256000,
+            "output": 32768
+          },
+          "reasoning": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
-        "gpt-5-mini": {
-          "name": "gpt-5-mini"
+        "main": {
+          "name": "main (kvmwin \u2192 Strata fallback)",
+          "tool_call": true,
+          "limit": {
+            "context": 256000,
+            "output": 32768
+          }
         },
-        "gpt-5.2": {
-          "name": "gpt-5.2"
+        "chat-resilient": {
+          "name": "chat-resilient (kvmwin \u2192 Strata fallback)",
+          "tool_call": true,
+          "limit": {
+            "context": 256000,
+            "output": 32768
+          }
         }
       }
     }
   },
-    "experimental": {
+  "experimental": {
     "openTelemetry": true
   },
-  "plugin": ["oh-my-opencode","opencode-plugin-langfuse"]
+  "plugins": [
+    "/Users/akatsuki/.config/opencode/plugins/langfuse-v2",
+    "superpowers@git+https://github.com/obra/superpowers.git"
+  ],
+  "model": "litellm/fast",
+  "small_model": "litellm/fast"
 }
