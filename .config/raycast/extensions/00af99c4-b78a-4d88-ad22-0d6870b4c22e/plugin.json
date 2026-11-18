@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "raycast-ollama",
+  "description": "Perform Local Inference with Ollama",
+  "author": {
+    "name": "massimiliano_pasquini"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/MassimilianoPasquini97/raycast_ollama.git"
+}
