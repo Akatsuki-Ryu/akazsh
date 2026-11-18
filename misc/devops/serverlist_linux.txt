@@ -2,4 +2,3 @@ core
 a1
 avcstripe
 box
-aimeeting
