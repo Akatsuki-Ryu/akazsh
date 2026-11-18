@@ -1,5 +1,9 @@
 {
     "global": { "show_in_menu_bar": false },
+    "machine_specific": {
+        "krbn-209bcaf3-76f7-43ec-b19c-2cfccaf572b0": { "external_editor_path": "/Applications/Sublime Text.app" },
+        "krbn-64684682-5f47-4f60-9fda-96df2b3a5daa": { "external_editor_path": "/Applications/Sublime Text.app" }
+    },
     "profiles": [
         {
             "complex_modifications": {
@@ -194,7 +198,7 @@
                                     "key_code": "a",
                                     "modifiers": { "mandatory": ["right_command", "right_control", "right_shift", "right_option"] }
                                 },
-                                "to": [{ "shell_command": "open -a 'airmail'" }],
+                                "to": [{ "shell_command": "open -a 'mail'" }],
                                 "type": "basic"
                             },
                             {
@@ -314,7 +318,7 @@
                                     "key_code": "t",
                                     "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_shift", "right_option"] }
                                 },
-                                "to": [{ "shell_command": "open -a 'Tor Browser'" }],
+                                "to": [{ "shell_command": "open -a 'Telegram'" }],
                                 "type": "basic"
                             },
                             {
@@ -375,10 +379,18 @@
                             },
                             {
                                 "from": {
-                                    "key_code": "t",
+                                    "key_code": "z",
                                     "modifiers": { "mandatory": ["left_command", "right_command", "right_control", "right_shift", "right_option"] }
                                 },
-                                "to": [{ "shell_command": "open -a 'tower'" }],
+                                "to": [{ "shell_command": "open -a 'zed'" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "z",
+                                    "modifiers": { "mandatory": ["right_command", "right_control", "right_shift", "right_option"] }
+                                },
+                                "to": [{ "shell_command": "open -a 'claude'" }],
                                 "type": "basic"
                             }
                         ]
@@ -653,6 +665,66 @@
                     "simple_modifications": [
                         {
                             "from": { "key_code": "backslash" },
+                            "to": [{ "key_code": "return_or_enter" }]
+                        }
+                    ]
+                },
+                {
+                    "identifiers": {
+                        "is_keyboard": true,
+                        "is_pointing_device": true,
+                        "product_id": 62771,
+                        "vendor_id": 13652
+                    },
+                    "ignore": false,
+                    "simple_modifications": [
+                        {
+                            "from": { "key_code": "insert" },
+                            "to": [{ "apple_vendor_top_case_key_code": "keyboard_fn" }]
+                        },
+                        {
+                            "from": { "key_code": "left_command" },
+                            "to": [{ "key_code": "left_option" }]
+                        },
+                        {
+                            "from": { "key_code": "left_option" },
+                            "to": [{ "key_code": "left_command" }]
+                        },
+                        {
+                            "from": { "key_code": "page_up" },
+                            "to": [{ "key_code": "return_or_enter" }]
+                        },
+                        {
+                            "from": { "key_code": "right_option" },
+                            "to": [{ "key_code": "right_command" }]
+                        }
+                    ]
+                },
+                {
+                    "identifiers": {
+                        "is_keyboard": true,
+                        "product_id": 4158,
+                        "vendor_id": 14126
+                    },
+                    "simple_modifications": [
+                        {
+                            "from": { "key_code": "insert" },
+                            "to": [{ "apple_vendor_top_case_key_code": "keyboard_fn" }]
+                        },
+                        {
+                            "from": { "key_code": "left_command" },
+                            "to": [{ "key_code": "left_option" }]
+                        },
+                        {
+                            "from": { "key_code": "left_option" },
+                            "to": [{ "key_code": "left_command" }]
+                        },
+                        {
+                            "from": { "key_code": "right_option" },
+                            "to": [{ "key_code": "right_command" }]
+                        },
+                        {
+                            "from": { "key_code": "page_up" },
                             "to": [{ "key_code": "return_or_enter" }]
                         }
                     ]
