@@ -33,7 +33,7 @@ Consequences:
 - `reset.sh` — uninstall brew/oh-my-zsh and re-link configs. Destructive.
 - `.aliases` — shell aliases/functions (edit via `aliasconfig`).
 - `.config/nvim` — LazyVim config.
-- `.config/opencode` — opencode config: `opencode.json`, `oh-my-openagent.json` (replaced old `oh-my-opencode.json`), `plugins/`, `commands/`. Uses AI Hub/LiteLLM endpoints. Many `*.backup*`/`*.bak*` files — local snapshots, not source of truth.
+- `.config/opencode` — opencode config: `opencode.json`, `oh-my-openagent.json` (replaced old `oh-my-opencode.json`), `opencode.v1.json` (older config), `tui.json` (TUI plugins), `plugins/` (`caveman`, `langfuse-v2`, `gk-hooks.js`, `orca-opencode-status.js` + `orca-opencode-status-tui/` — Orca status hooks; `tui.json` references the TUI one by absolute `file:///Users/akatsuki/...` path), `commands/`. LiteLLM key comes from env (`.secrets`), not inlined. Uses AI Hub/LiteLLM endpoints. Many `*.backup*`/`*.bak*` files — local snapshots, not source of truth.
 - `.config/karabiner`, `.config/raycast`, `.config/zed`, `.config/yazi`, etc. — app configs.
 - `misc/` — one-off install/maintenance scripts (brew/cask lists, android, docker, samba, kvm, rsync, zip split). Submodules: `misc/.tmux`, `misc/shadowsocks-*`, `misc/dotfiles-public`, `misc/btop`.
 - `ahkforwin/`, `alfredsync/`, `shadowsocksbin/`, `v2raybin/` — legacy/platform-specific.
