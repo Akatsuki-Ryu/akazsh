@@ -5,9 +5,14 @@
 	path = misc/shadowsocks-libev
 	url = https://github.com/shadowsocks/shadowsocks-libev
 [submodule "misc/.tmux"]
-  path = misc/.tmux
+	path = misc/.tmux
 	url = https://github.com/gpakosz/.tmux
 [submodule "misc/dotfiles-public"]
+	path = misc/dotfiles-public
 	url = https://github.com/craftzdog/dotfiles-public
 [submodule "misc/btop"]
+	path = misc/btop
 	url = https://github.com/aristocratos/btop
+[submodule "misc/input-remapper"]
+	path = misc/input-remapper
+	url = https://github.com/sezanzeb/input-remapper
