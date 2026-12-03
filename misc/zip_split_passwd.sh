@@ -50,6 +50,49 @@ generate_password() {
     echo "$password"
 }
 
+# Function to create a Discuz forum thread + first post via MySQL
+create_forum_post() {
+    local title=$1
+    local content=$2
+    # Escape backslashes and single quotes for SQL
+    local title_escaped=$(printf '%s' "$title" | sed -e 's/\\/\\\\/g' -e "s/'/\\\\'/g")
+    local content_escaped=$(printf '%s' "$content" | sed -e 's/\\/\\\\/g' -e "s/'/\\\\'/g")
+    local current_time=$(date +%s)
+
+    echo "Creating forum post for ${title}..."
+    if mysql -h linux24.tail22dc1.ts.net -u root -p'root_password' --ssl-mode=DISABLED --default-character-set=utf8mb4 ultrax <<EOF
+START TRANSACTION;
+
+# Create a new thread
+INSERT INTO pre_forum_thread
+(fid, author, authorid, subject, dateline, lastpost, lastposter, views, replies, displayorder, readperm)
+VALUES
+($FORUM_ID, '苦艾酒', 1, '${title_escaped}', $current_time, $current_time, '苦艾酒', 0, 0, 0, 10);
+
+SET @tid = LAST_INSERT_ID();
+
+# Get a new PID from the tableid table
+INSERT INTO pre_forum_post_tableid VALUES (NULL);
+SET @next_pid = LAST_INSERT_ID();
+
+# Create the post with the generated PID
+INSERT INTO pre_forum_post
+(pid, tid, fid, first, author, authorid, subject, dateline, message, useip, port,
+premsg, invisible, anonymous, usesig, htmlon, bbcodeoff, smileyoff, parseurloff, attachment, status, position, bestanswer)
+VALUES
+(@next_pid, @tid, $FORUM_ID, 1, '苦艾酒', 1, '${title_escaped}', $current_time, '${content_escaped}', '127.0.0.1', 0,
+'', 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
+
+COMMIT;
+EOF
+    then
+        echo "Forum post created!"
+    else
+        echo "ERROR: Forum post FAILED (transaction rolled back)." >&2
+        return 1
+    fi
+}
+
 # Function to organize files into subfolders by size using intelligent bin-packing
 organize_into_subfolders() {
     local max_size_bytes=$1
@@ -371,39 +414,7 @@ Password: $password
                 post_title="${filename} 打包 $(numfmt --to=iec $total_size) ${memo_suffix}"
                 post_content="$summary_content"
 
-                # Escape single quotes for SQL
-                post_title_escaped=$(echo "$post_title" | sed "s/'/\\'/g")
-                post_content_escaped=$(echo "$post_content" | sed "s/'/\\'/g")
-
-                current_time=$(date +%s)
-
-                echo "Creating forum post for ${post_title}..."
-                mysql -h linux24.tail22dc1.ts.net -u root -p'root_password' --ssl-mode=DISABLED --default-character-set=utf8mb4 ultrax <<EOF
-START TRANSACTION;
-
-# Create a new thread
-INSERT INTO pre_forum_thread
-(fid, author, authorid, subject, dateline, lastpost, lastposter, views, replies, displayorder, readperm)
-VALUES
-($FORUM_ID, '苦艾酒', 1, '${post_title_escaped}', $current_time, $current_time, '苦艾酒', 0, 0, 0, 10);
-
-SET @tid = LAST_INSERT_ID();
-
-# Get a new PID from the tableid table
-INSERT INTO pre_forum_post_tableid VALUES (NULL);
-SET @next_pid = LAST_INSERT_ID();
-
-# Create the post with the generated PID
-INSERT INTO pre_forum_post
-(pid, tid, fid, first, author, authorid, subject, dateline, message, useip, port,
-premsg, invisible, anonymous, usesig, htmlon, bbcodeoff, smileyoff, parseurloff, attachment, status, position)
-VALUES
-(@next_pid, @tid, $FORUM_ID, 1, '苦艾酒', 1, '${post_title_escaped}', $current_time, '${post_content_escaped}', '127.0.0.1', 0,
-'', 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
-
-COMMIT;
-EOF
-                echo "Forum post created!"
+                create_forum_post "$post_title" "$post_content"
             fi
         else
             # Split the archive
@@ -445,39 +456,7 @@ Password: $password
                 post_title="${filename} 打包 $(numfmt --to=iec $total_size) ${memo_suffix}"
                 post_content="$summary_content"
 
-                # Escape single quotes for SQL
-                post_title_escaped=$(echo "$post_title" | sed "s/'/\\'/g")
-                post_content_escaped=$(echo "$post_content" | sed "s/'/\\'/g")
-
-                current_time=$(date +%s)
-
-                echo "Creating forum post for ${post_title}..."
-                mysql -h linux24.tail22dc1.ts.net -u root -p'root_password' --ssl-mode=DISABLED --default-character-set=utf8mb4 ultrax <<EOF
-START TRANSACTION;
-
-# Create a new thread
-INSERT INTO pre_forum_thread
-(fid, author, authorid, subject, dateline, lastpost, lastposter, views, replies, displayorder, readperm)
-VALUES
-($FORUM_ID, '苦艾酒', 1, '${post_title_escaped}', $current_time, $current_time, '苦艾酒', 0, 0, 0, 10);
-
-SET @tid = LAST_INSERT_ID();
-
-# Get a new PID from the tableid table
-INSERT INTO pre_forum_post_tableid VALUES (NULL);
-SET @next_pid = LAST_INSERT_ID();
-
-# Create the post with the generated PID
-INSERT INTO pre_forum_post
-(pid, tid, fid, first, author, authorid, subject, dateline, message, useip, port,
-premsg, invisible, anonymous, usesig, htmlon, bbcodeoff, smileyoff, parseurloff, attachment, status, position)
-VALUES
-(@next_pid, @tid, $FORUM_ID, 1, '苦艾酒', 1, '${post_title_escaped}', $current_time, '${post_content_escaped}', '127.0.0.1', 0,
-'', 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
-
-COMMIT;
-EOF
-                echo "Forum post created!"
+                create_forum_post "$post_title" "$post_content"
              fi
          fi
         ;;
@@ -549,39 +528,7 @@ Password: $password
 [/hide]
 ================"
 
-                # Escape single quotes for SQL
-                post_title_escaped=$(echo "$post_title" | sed "s/'/\\'/g")
-                post_content_escaped=$(echo "$post_content" | sed "s/'/\\'/g")
-
-                current_time=$(date +%s)
-
-                echo "Creating forum post for ${post_title}..."
-                mysql -h linux24.tail22dc1.ts.net -u root -p'root_password' --ssl-mode=DISABLED --default-character-set=utf8mb4 ultrax <<EOF
-START TRANSACTION;
-
-# Create a new thread
-INSERT INTO pre_forum_thread
-(fid, author, authorid, subject, dateline, lastpost, lastposter, views, replies, displayorder, readperm)
-VALUES
-($FORUM_ID, '苦艾酒', 1, '${post_title_escaped}', $current_time, $current_time, '苦艾酒', 0, 0, 0, 10);
-
-SET @tid = LAST_INSERT_ID();
-
-# Get a new PID from the tableid table
-INSERT INTO pre_forum_post_tableid VALUES (NULL);
-SET @next_pid = LAST_INSERT_ID();
-
-# Create the post with the generated PID
-INSERT INTO pre_forum_post
-(pid, tid, fid, first, author, authorid, subject, dateline, message, useip, port,
-premsg, invisible, anonymous, usesig, htmlon, bbcodeoff, smileyoff, parseurloff, attachment, status, position)
-VALUES
-(@next_pid, @tid, $FORUM_ID, 1, '苦艾酒', 1, '${post_title_escaped}', $current_time, '${post_content_escaped}', '127.0.0.1', 0,
-'', 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
-
-COMMIT;
-EOF
-                echo "Forum post created!"
+                create_forum_post "$post_title" "$post_content"
             fi
         fi
 

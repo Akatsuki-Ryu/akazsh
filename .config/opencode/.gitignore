@@ -1,0 +1,15 @@
+node_modules/
+.env
+env
+*.bak
+*.backup
+*.bak.*
+
+# backups, local secrets, runtime state
+*.backup-*
+*.bak-*
+*.legacy-*
+service.json
+.codegraph
+.omo/
+oh-my-openagent/

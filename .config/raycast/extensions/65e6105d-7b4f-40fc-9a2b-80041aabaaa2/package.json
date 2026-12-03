@@ -10,7 +10,9 @@
     "DannySeidel",
     "artivilla",
     "maxoliinyk",
-    "0xdhrv"
+    "0xdhrv",
+    "xilopaint",
+    "alexi.build"
   ],
   "categories": [
     "Web"
@@ -49,10 +51,6 @@
           "placeholder": "Service",
           "required": false,
           "data": [
-            {
-              "title": "12ft.io",
-              "value": "https://12ft.io"
-            },
             {
               "title": "archive.is",
               "value": "https://archive.is"
@@ -114,6 +112,30 @@
       "mode": "no-view"
     }
   ],
+  "tools": [
+    {
+      "name": "get-paywall-free-url",
+      "title": "Get Paywall-Free URL",
+      "description": "Get a link to read an article using the preferred paywall removal service. Medium articles use Freedium.",
+      "instructions": "Get a link to read an article through a paywall removal service.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "The full http or https URL of the article to read."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "output": {
+        "type": "string"
+      },
+      "confirmation": false
+    }
+  ],
   "platforms": [
     "macOS",
     "Windows"
@@ -126,10 +148,6 @@
       "type": "dropdown",
       "required": true,
       "data": [
-        {
-          "title": "12ft (12ft.io)",
-          "value": "https://12ft.io"
-        },
         {
           "title": "Archive (archive.is)",
           "value": "https://archive.is"
@@ -146,15 +164,15 @@
     }
   ],
   "dependencies": {
-    "@raycast/api": "^1.103.6",
+    "@raycast/api": "^1.104.3",
     "@raycast/utils": "^2.2.2"
   },
   "devDependencies": {
     "@raycast/eslint-config": "^2.1.1",
-    "@types/node": "24.10.1",
+    "@types/node": "22.13.10",
     "@types/react": "19.2.5",
-    "eslint": "^9.39.1",
-    "prettier": "^3.6.2",
+    "eslint": "^9.39.2",
+    "prettier": "^3.8.1",
     "typescript": "^5.9.3"
   },
   "scripts": {
@@ -164,5 +182,48 @@
     "lint": "ray lint",
     "publish": "npx @raycast/api@latest publish",
     "type-check": "tsc --noEmit"
+  },
+  "ai": {
+    "instructions": "When a user asks to read an article through a paywall removal service, use the get-paywall-free-url tool.\nReturn the link from the tool. Do not claim that access to the article is guaranteed.\n",
+    "evals": [
+      {
+        "input": "@remove-paywall Get a link to read https://example.com/article",
+        "mocks": {
+          "get-paywall-free-url": "https://archive.is/https://example.com/article"
+        },
+        "expected": [
+          {
+            "callsTool": {
+              "name": "get-paywall-free-url",
+              "arguments": {
+                "url": "https://example.com/article"
+              }
+            }
+          },
+          {
+            "includes": "https://archive.is/https://example.com/article"
+          }
+        ]
+      },
+      {
+        "input": "@remove-paywall Remove the paywall from https://medium.com/example/story",
+        "mocks": {
+          "get-paywall-free-url": "https://freedium-mirror.cfd/https://medium.com/example/story"
+        },
+        "expected": [
+          {
+            "callsTool": {
+              "name": "get-paywall-free-url",
+              "arguments": {
+                "url": "https://medium.com/example/story"
+              }
+            }
+          },
+          {
+            "includes": "https://freedium-mirror.cfd/https://medium.com/example/story"
+          }
+        ]
+      }
+    ]
   }
 }

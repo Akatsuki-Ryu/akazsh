@@ -224,7 +224,7 @@ export PATH="/opt/homebrew/sbin:$PATH"
 
 
 eval "$(zoxide init zsh)"
-eval "$(ssh-agent -s)"
+# eval "$(ssh-agent -s)"  # disabled 2026-11-12: leaked one agent per shell; macOS launchd provides SSH_AUTH_SOCK
 
 #####################################################################################################
 ##powerlevel9k configs
@@ -486,3 +486,16 @@ export PATH=/Users/akatsuki/.opencode/bin:$PATH
 export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 export PATH="$HOME/.opencode/bin:$PATH"
+
+
+# yazi settings 
+function y() {
+  local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+  command rm -f -- "$tmp"
+}
+
+export PATH="/Users/akatsuki/.lando/bin:$PATH"; #landopath
+

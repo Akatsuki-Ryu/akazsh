@@ -1,0 +1,52 @@
+{
+    "#": "gallery-dl default configuration file",
+    "#": "full documentation at",
+    "#": "https://gdl-org.github.io/docs/configuration.html",
+
+    "extractor":
+    {
+        "deviantart":
+        {
+            "client-id": "60987",
+            "client-secret": "5b9da5934259298d60c3cc75e6b2929f",
+            "refresh-token": "5544a7f69f3c217bf6da8073ae62966e0cba70ba",
+
+            "auto-watch": false,
+            "auto-unwatch": false,
+            "comments": false,
+            "comments-avatars": false,
+            "extra": false,
+            "flat": true,
+            "folders": false,
+            "group": true,
+            "include": "gallery",
+            "intermediary": true,
+            "journals": "html",
+            "jwt": false,
+            "mature": true,
+            "metadata": false,
+            "original": true,
+            "pagination": "api",
+            "previews": false,
+            "public": true,
+            "quality": 100,
+            "wait-min": 0,
+
+            "avatar":
+            {
+                "formats": null
+            },
+            "folder":
+            {
+                "subfolders": true
+            }
+        }
+    },
+
+    "base-directory": "~/Downloads",
+    "cookies-select": null,
+    "cookies-update": true,
+
+    "download": true,
+    "fallback": true
+}
