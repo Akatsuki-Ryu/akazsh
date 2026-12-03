@@ -101,12 +101,67 @@
     }
   },
   "experimental": {
-    "openTelemetry": true
+    "todo": true
   },
   "plugins": [
     "/Users/akatsuki/.config/opencode/plugins/langfuse-v2",
     "superpowers@git+https://github.com/obra/superpowers.git"
   ],
+  "mcp": {
+    "servers": {
+      "atlassian": {
+        "type": "remote",
+        "url": "https://mcp.atlassian.com/v2/mcp",
+        "disabled": false,
+        "timeout": {
+          "catalog": 30000,
+          "execution": 30000
+        }
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "disabled": false
+      },
+      "grep_app": {
+        "type": "remote",
+        "url": "https://mcp.grep.app",
+        "disabled": false
+      },
+      "claude_mem": {
+        "type": "local",
+        "command": [
+          "sh",
+          "-c",
+          "_C=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}\"; _E=\"${CLAUDE_PLUGIN_ROOT:-${PLUGIN_ROOT:-}}\"; _P=$({ [ -n \"$_E\" ] && printf '%s\\n' \"$_E\"; printf '%s\\n' \"$PWD/plugin\" \"$PWD\"; ls -dt \"$HOME/.codex/plugins/cache/claude-mem-local/claude-mem\"/[0-9]*/ \"$HOME/.codex/plugins/cache/thedotmack/claude-mem\"/[0-9]*/ \"$_C/plugins/cache/thedotmack/claude-mem\"/[0-9]*/ 2>/dev/null; printf '%s\\n' \"$_C/plugins/marketplaces/thedotmack/plugin\"; } | while IFS= read -r _R; do [ -d \"$_R/plugin/scripts\" ] && _Q=\"$_R/plugin\" || _Q=\"$_R\"; [ -f \"$_Q/scripts/mcp-server.cjs\" ] && { printf '%s\\n' \"$_Q\"; break; }; done); [ -n \"$_P\" ] || { echo \"claude-mem: mcp server not found\" >&2; exit 1; }; exec node \"$_P/scripts/mcp-server.cjs\""
+        ],
+        "enabled": true,
+        "description": "claude-mem memory search over ~/.claude-mem (observations, session summaries)"
+      }
+    }
+  },
   "model": "litellm/fast",
-  "small_model": "litellm/fast"
+  "agents": {
+    "build": {
+      "model": "litellm/fast#low"
+    },
+    "plan": {
+      "model": "litellm/fast#high"
+    },
+    "title": {
+      "model": "litellm/fast#low"
+    },
+    "sisyphus": {
+      "model": "litellm/fast#high"
+    },
+    "sisyphus-junior": {
+      "model": "litellm/fast#medium"
+    },
+    "explore": {
+      "model": "litellm/fast#low"
+    },
+    "librarian": {
+      "model": "litellm/fast#low"
+    }
+  }
 }

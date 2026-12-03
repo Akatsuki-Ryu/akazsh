@@ -1,5 +1,6 @@
 {
   "plugin": [
-    "oh-my-openagent@latest"
+    "oh-my-openagent@latest",
+    "file:///Users/akatsuki/.config/opencode/plugins/orca-opencode-status-tui/tui.js"
   ]
 }
